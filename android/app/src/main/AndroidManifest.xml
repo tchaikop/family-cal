@@ -33,12 +33,16 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+            
             <receiver
             android:name=".FamilyCalWidget"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.tchaikop.familycal.ACTION_REFRESH" />
+                <action android:name="com.tchaikop.familycal.ACTION_PREV" />
+                <action android:name="com.tchaikop.familycal.ACTION_NEXT" />
+                <action android:name="com.tchaikop.familycal.ACTION_TODAY" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
