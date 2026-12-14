@@ -1,0 +1,337 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.8s ease;
+}
+
+/* ★ 1~12월 항상 밝고 긍정적이고 찬란한 배경 그라데이션 ★ */
+.theme-december {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 30%, #e0f2fe 70%, #fce7f3 100%);
+  background-size: 200% 200%;
+  animation: radiantShift 10s ease infinite;
+}
+
+.theme-winter {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 45%, #bae6fd 100%);
+  background-size: 200% 200%;
+  animation: radiantShift 10s ease infinite;
+}
+
+.theme-spring {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 45%, #fef9c3 100%);
+  background-size: 200% 200%;
+  animation: radiantShift 10s ease infinite;
+}
+
+.theme-summer {
+  background: linear-gradient(135deg, #ecfeff 0%, #cffafe 45%, #fef08a 100%);
+  background-size: 200% 200%;
+  animation: radiantShift 10s ease infinite;
+}
+
+.theme-autumn {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #ffedd5 100%);
+  background-size: 200% 200%;
+  animation: radiantShift 10s ease infinite;
+}
+
+@keyframes radiantShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 찬란한 햇살/빛무리 효과 */
+.sunburst-glow {
+  position: fixed;
+  top: -120px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(253, 224, 71, 0.35) 45%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+/* 동적 축제 파티클 (눈, 산타, 트리, 꽃, 햇살) */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  top: -10%;
+  font-size: 1.65rem;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.12));
+  animation: joyfulFloat linear infinite;
+}
+
+@keyframes joyfulFloat {
+  0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.9); opacity: 0.95; }
+  50% { transform: translateY(50vh) translateX(28px) rotate(180deg) scale(1.1); opacity: 1; }
+  100% { transform: translateY(110vh) translateX(-18px) rotate(360deg) scale(0.95); opacity: 0.4; }
+}
+
+/* 하단 축제 풍경 배너 (산타, 눈사람, 트리, 꽃밭 등) */
+.festive-horizon {
+  position: fixed;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 0;
+  font-size: 2.1rem;
+  opacity: 0.88;
+}
+
+.horizon-item {
+  animation: happyBounce 2.4s ease-in-out infinite;
+}
+
+.horizon-item:nth-child(2n) { animation-delay: 0.4s; }
+.horizon-item:nth-child(3n) { animation-delay: 0.8s; }
+
+@keyframes happyBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.06); }
+}
+
+/* 메인 컨테이너 */
+.app-container {
+  position: relative;
+  z-index: 1;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 20px 14px 75px;
+}
+
+.header-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 28px rgba(245, 158, 11, 0.16);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.month-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.nav-btn {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+/* 요일 헤더 */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 9px 0;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* 캘린더 그리드 */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  perspective: 1000px;
+}
+
+.day-cell {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 14px;
+  height: 84px;
+  min-width: 0;
+  padding: 6px 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.day-cell:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+}
+
+.day-cell.empty {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* 공동 일정이 있는 날짜: 입체 3D 돌출 효과 */
+.day-cell.joint-day {
+  background: linear-gradient(135deg, #eff6ff 0%, #fdf2f8 100%);
+  border: 2.5px solid #8b5cf6;
+  transform: translateY(-7px) scale(1.07);
+  box-shadow:
+    0 12px 22px rgba(139, 92, 246, 0.35),
+    0 5px 10px rgba(236, 72, 153, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95);
+  z-index: 10;
+  animation: popFloat 2.6s ease-in-out infinite;
+}
+
+@keyframes popFloat {
+  0%, 100% { transform: translateY(-7px) scale(1.07); }
+  50% { transform: translateY(-11px) scale(1.09); }
+}
+
+.day-number {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #334155;
+  padding-left: 3px;
+  flex-shrink: 0;
+}
+
+.joint-badge-star {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  font-size: 0.78rem;
+}
+
+/* 일정 막대 */
+.event-pill {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 4px;
+  border-radius: 6px;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+.owner-tchaikop { background-color: #2563eb; }
+.owner-geunhee  { background-color: #ec4899; }
+.owner-joint    { background: linear-gradient(90deg, #2563eb, #ec4899); }
+
+/* 일정 입력/확인 모달 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+.modal-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.owner-selector {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.owner-btn {
+  flex: 1;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  font-weight: 700;
+  cursor: pointer;
+  background: #f8fafc;
+}
+
+.owner-btn.active-tchaikop { border-color: #2563eb; background: #dbeafe; color: #1d4ed8; }
+.owner-btn.active-geunhee  { border-color: #ec4899; background: #fce7f3; color: #be185d; }
+.owner-btn.active-joint    { border-color: #8b5cf6; background: #ede9fe; color: #6d28d9; }
+
+.input-text {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #2563eb, #ec4899);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.event-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin-top: 8px;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  word-break: keep-all;
+}
